@@ -1,0 +1,103 @@
+{
+  "title": "Petroglyphs of Zhetysu (Kulzhabasy, Eshkiolmes, and Bayan-Zhurek): UNESCO World Heritage Tentative List Submission",
+  "authors": [
+    "Permanent Delegation of Kazakhstan to UNESCO"
+  ],
+  "year": "2025",
+  "journal": "UNESCO World Heritage Centre Tentative Lists",
+  "doi": "",
+  "url": "https://whc.unesco.org/en/tentativelists/6911/",
+  "country": "Kazakhstan",
+  "region": "Jetisu Region, Zhambyl Region",
+  "coordinates": "Kulzhabasy N43 17 E75 15; Eshkiolmes N44 35 E78 20; Bayan-Zhurek N44 54 E79 16",
+  "elevation": "Kulzhabasy: 900-1,100 m; Eshkiolmes: ~800 m; Bayan-Zhurek: 1,600-2,079 m",
+  "landscape_context": "Transitional zone between the steppes of southeastern Kazakhstan and the mountain systems of the Chu-Ili and Dzungarian Alatau. Sites concentrated along mountain valleys, gorges, and ridges with associated settlements, kurgans, and necropolises.",
+  "site_type": "Petroglyphs",
+  "period": "Early Bronze Age through late medieval and early modern periods (c. 3300 BCE – 20th century CE)",
+  "date_range": "c. 3300 BCE – 20th century CE",
+  "dating_method": "Stylistic analysis, typological sequencing, association with archaeological contexts (settlements, burials), stratigraphic superposition, comparison with dated metalwork analogs",
+  "chronology_notes": "Kulzhabasy: six successive periods from Early Bronze Age (large aurochs) through Turkic medieval inscriptions. Eshkiolmes: Late Bronze Age to 20th century. Bayan-Zhurek: Late Bronze Age to Early Iron Age. Some dating debates exist (e.g., Bayan-Zhurek earliest petroglyphs attributed to Neolithic by some scholars but not widely accepted).",
+  "total_sites": "3 major concentrations (Kulzhabasy, Eshkiolmes, Bayan-Zhurek) with numerous sub-sites/gorges",
+  "total_panels": "[uncertain]",
+  "total_figures": "Eshkiolmes: ~10,000 carvings across 20+ gorges; Kulzhabasy: ~6,000 petroglyphs across 24 valleys; Bayan-Zhurek: ~2,500-3,000 petroglyphs",
+  "motif_categories": [
+    "Anthropomorphs (including sun-headed deities, shamans, archers, worshippers)",
+    "Zoomorphs (aurochs/bulls, horses, caprids, cervids, camels, felines, mythical creatures)",
+    "Chariots and wagons (two-wheeled and four-wheeled)",
+    "Solar symbols (concentric circles, rayed discs)",
+    "Hunting scenes",
+    "Battle scenes",
+    "Ritual/sacrificial scenes (horse sacrifice, cauldron rituals)",
+    "Tamgas (tribal signs)",
+    "Inscriptions (Turkic runic, Arabic)",
+    "Geometric signs"
+  ],
+  "dominant_motifs": [
+    "Large aurochs/bulls (Early Bronze Age, Kulzhabasy)",
+    "Sun-headed deities",
+    "Chariots (especially at Eshkiolmes - over 100)",
+    "Horses (mounted warriors, sacrifice scenes)",
+    "Caprids (ibex, argali) in hunting scenes",
+    "Shamanic figures (especially Bayan-Zhurek dancing shamans)",
+    "Warriors with banners (medieval/Turkic period)"
+  ],
+  "technique": "Pecking (metal and stone tools), engraving/graffiti (fine incision), polishing, scratching (unique coexistence of pecking and scratching at Eshkiolmes)",
+  "pigment_type": "N/A (petroglyphs only)",
+  "spatial_clustering_method": "Field survey and mapping across valleys/gorges; GIS-based documentation referenced in recent studies; panel-level recording with GPS coordinates",
+  "clustering_results": "Petroglyphs concentrated in specific valleys and gorges (e.g., 24 valleys at Kulzhabasy, 20+ gorges at Eshkiolmes, ridge-top clusters at Bayan-Zhurek). High-density clusters associated with ritual/ceremonial loci. Erotic scenes and sun-headed deities show negative spatial correlation.",
+  "distribution_pattern": "Clustered in valleys/gorges along mountain ridges; linear distribution along water courses (Koksu River at Eshkiolmes); ridge-top concentrations at Bayan-Zhurek; associated with settlements, kurgans, and necropolises forming integrated cultural landscapes",
+  "landscape_associations": "Strong associations with: water sources (streams, rivers), mountain passes, seasonal pasture zones, Bronze Age settlements (e.g., Tasbas-1 near Bayan-Zhurek with 2.3m cultural layer), kurgan necropolises, ritual structures. Sites positioned at ecotones between steppe and mountain zones.",
+  "orientation_analysis": "Panels often on south/southwest-facing slopes; Bayan-Zhurek shaman figures on horizontal slabs facing sky; Kulzhabasy 'celestial hitching post' composition aligned toward North Star [uncertain]",
+  "visibility_analysis": "Shaman figures at Bayan-Zhurek summit positioned for panoramic views of Dzungarian Alatau and Saka burial grounds; some compositions placed at visually prominent locations within gorges [uncertain]",
+  "spatial_data_availability": "Limited open access; coordinates published for main site centroids (UNESCO); detailed panel-level GIS data held by A.Kh. Margulan Institute of Archaeology; some data in published monographs (Samashev 2012; Baipakov et al. 2005; Hermann et al. 2017)",
+  "stylistic_groups": [
+    "Early Bronze Age 'Kulzhabasy type' (large contour aurochs, four-wheeled carts)",
+    "Middle-Late Bronze Age 'Tamgaly type' (sun-headed deities, chariots, zoo-anthropomorphic figures)",
+    "Early Iron Age/Saka 'animal style' (dynamic zoomorphs, hunting scenes)",
+    "Wusun/Hun period",
+    "Early Turkic (6th-8th c. CE: mounted warriors with banners, tamgas)",
+    "Developed Medieval (9th-12th c. CE)",
+    "Kazakh ethnographic period (15th-20th c. CE: Arabic inscriptions, firearms)"
+  ],
+  "pattern_analysis_methods": "Typological classification (anthropomorphic, zoomorphic, symbolic, vehicles); statistical analysis of motif frequencies (Hermann 2017 for Kulzhabasy Valley 3); co-occurrence analysis of motif associations; sequence analysis through superposition and patination; semantic interpretation drawing on Indo-Iranian mythology (Rigveda, Avesta parallels)",
+  "key_patterns": "Bull cult dominance in Early Bronze Age; sun-headed deity complexes with chariots in Middle-Late Bronze Age; chariot concentrations at Eshkiolmes (100+); shamanic dancing figures at Bayan-Zhurek summit; horse sacrifice scenes; negative correlation between sun-headed deities and erotic scenes; continuity of ritual landscapes across millennia with motif renovation/re-carving",
+  "interpretation": "Cultural landscape reflecting nomadic-sedentary interaction over 3+ millennia; ritual/ceremonial centers linked to pastoral cosmology; Indo-Iranian mythological framework (Vedic/Avestan parallels for sacrifice, cosmic order); shamanic practices; territorial marking; communication along steppe-mountain corridors; adaptation to steppe and mountain environments",
+  "documentation_methods": [
+    "Photography",
+    "Tracing/rubbing",
+    "GPS mapping",
+    "3D photogrammetry (recent)",
+    "RTI (limited)",
+    "DStretch enhancement (recent)"
+  ],
+  "analytical_methods": [
+    "Stylistic/typological analysis",
+    "Statistical motif frequency analysis",
+    "Superposition/patination sequencing",
+    "Landscape archaeology/GIS spatial analysis",
+    "Comparative iconography",
+    "Mythological/ethnographic analogy (Indo-Iranian, Turkic)",
+    "Epigraphic analysis (Turkic runic, Arabic)"
+  ],
+  "data_accessibility": "Restricted/on request; primary data held by A.Kh. Margulan Institute of Archaeology; published monographs available in Russian/Kazakh/English; UNESCO tentative list dossier publicly accessible",
+  "repository": "A.Kh. Margulan Institute of Archaeology (Almaty/Astana); no public digital repository with DOI identified",
+  "theoretical_approach": "Landscape archaeology; cognitive archaeology; semiotics of rock art; Indo-Iranian comparative mythology; cultural continuity and change in pastoralist societies",
+  "key_references": [
+    "Baipakov, K.M., Maryashev, A.N., Potapov, S.A., Goryachev, A.A. 2005. Petroglify v gorakh Eshkiolmes. Almaty.",
+    "Baipakov, K.M., Maryashev, A.N. 2008. Petroglyphs of Bayan Zhurek. Almaty.",
+    "Samashev, Z. 2012. Petroglyphs of Zhetysu. Bayanzhurek. Astana.",
+    "Hermann, L., Zheleznyakov, B. 2017. The rock art of Kulzhabasy range. Almaty.",
+    "Hermann, L., Bazylkhan, N. 2023. Kazakh ethnographic petroglyphs and an Arabic inscription in Eshkiolmes. Kazakhstan Archeology 2(20): 222-231.",
+    "Rogozhinsky, A.E. 2011. Petroglyphs within the archaeological landscape of Tamgaly. Almaty.",
+    "Sala, R., Deom, J.-M. 2005. Monuments of Kazakhstan. Rock art of Central Asia.",
+    "Galimzhanov, S. et al. 2018. The archaeological landscapes of Tamgaly and Eshkiolmes sanctuaries. European Journal of Science and Theology 14(4): 165-177."
+  ],
+  "main_contribution": "Documents one of Central Asia's richest rock art cultural landscapes spanning 3+ millennia, demonstrating continuous ritual use and cultural transmission across Bronze Age, Iron Age, and Medieval periods in the steppe-mountain transition zone. Provides key evidence for Indo-Iranian mythological continuity, origins of Scytho-Siberian animal style, and nomadic-sedentary interaction corridors.",
+  "research_gaps_identified": "Archaeological context poorly known at Kulzhabasy (limited excavation); eastern zones of Kulzhabasy in military restricted area; Bayan-Zhurek chronology debates (Neolithic claims); limited absolute dating (radiocarbon/OSL); post-Mongol period (13th-16th c.) rock art poorly studied; Kazakh ethnographic period (15th-20th c.) under-published; need for systematic GIS/spatial analysis across all three sites; conservation threats from erosion, vandalism, development",
+  "relevance_to_spatial_clustering": "High relevance: three major concentrations across 100+ km transect demonstrate valley/gorge-scale clustering patterns linked to pastoral landscapes; ridge-top vs. valley-floor distribution differences; association with settlements, burials, and water sources; negative correlation between motif types (sun-heads vs. erotic scenes) suggests ritual zoning; UNESCO nomination emphasizes integrated cultural landscape approach",
+  "uncertain": [
+    "total_panels",
+    "orientation_analysis",
+    "visibility_analysis"
+  ]
+}

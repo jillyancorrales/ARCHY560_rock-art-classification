@@ -1,0 +1,52 @@
+topic: "Central Asian Bronze Age Rock Art Publications"
+output_dir: "./results"
+items_per_agent: 2
+
+items:
+  - name: "Kokentau Ochre Rock Paintings"
+    category: "Open Dataset / Kazakhstan"
+    description: "Zaytseva et al. 2026, Journal of Open Archaeology Data. Documents 75 rock shelters with 702 pictorial figures from East Kazakhstan, Early Bronze Age ochre pictographs. Open dataset with GeoJSON coordinates enabling GIS spatial analysis of site clustering, shelter orientation, proximity to settlements/burials."
+
+  - name: "Saimaluu-Tash I Rock Art"
+    category: "High-Altitude Site / Kyrgyzstan"
+    description: "Freire-Lista et al. 2026, Heritage. Integrated petrographic, petrophysical, and iconographic study of engraved sandstone blocks densely clustered along glacial valley floor (>3000m). Motifs include ungulates, predators, humans, hunting/herding scenes. UNESCO World Heritage nominated 2001."
+
+  - name: "Petroglyphs of Zhetysu (Kulzhabasy, Eshkiolmes, Bayan-Zhurek)"
+    category: "UNESCO World Heritage / Kazakhstan"
+    description: "Three major rock art concentrations in transitional zone between steppes and mountain systems. Covers Early Bronze Age through medieval periods. ~10,000 carvings at Eshkiolmes across 20 gorges. Cultural landscape reflecting nomadic-sedentary interaction over 3+ millennia."
+
+  - name: "Graphic Complexes of Central Asia"
+    category: "Regional Synthesis / Tuva-Altai"
+    description: "Kilunovskaya 2010, MARQ. Comprehensive overview of rock art traditions across Central Asia (III-I millennium BC). Bronze Age: oxen and face-masks; Late Bronze: chariots, battle scenes, deer with bushy antlers (Chyrgak style). Spatial distribution along river valleys (Ulg-Khem, Yenisey)."
+
+  - name: "Bronze and Iron Age Rock Art of Altay Prefecture, Xinjiang"
+    category: "Regional Synthesis / China (Xinjiang)"
+    description: "O'Sullivan & Shao 2022, Rock Art Research. Synthesis of rock art in southern Altai mountains straddling Kazakhstan, Mongolia, Russia. Critiques dating theories, analyzes spatial organization and relational chronologies considering production technique, style, spatial organisation."
+
+  - name: "Early Nomadic Rock Art of Trans-Baikal (Selenga Tradition)"
+    category: "Contact Zone / East Siberia"
+    description: "Ponomareva 2019 / ScienceDirect 2020. Stylistic and spatial analysis of Selenga tradition (Late Bronze-Early Iron Ages, slab grave culture). Categories: non-figurative, anthropomorphs, ornithomorphs, enclosures, zoomorphs. Analyzes quantity and spatial distribution of motif types across contact zone between Taiga and Steppe cultures."
+
+  - name: "Figurative Monuments and Rock Art Traditions of Kazakh Steppes (Saryarka)"
+    category: "Steppe Zone / Kazakhstan"
+    description: "Bedelbayeva et al. Rock art in steppe zone: clusters of 200-500 items on rocky outcrops. Three Bronze Age traditions: Yamnaya-Afanasievo (III millennium BC), Andronovo, Begazy-Dandybai. Spatial distribution on hilltops, slopes, river shores, boulders. Lack of parallels between ceramic ornamentation and rock art repertoire."
+
+  - name: "Petroglyphs of Serektas Mountains"
+    category: "Peripheral Zone / Kazakhstan"
+    description: "Goryachev & Egorova 2025, Qazaq Historical Review. ~800 petroglyphs from Bronze Age to New Age near Tamgaly tract. Dominant Early Iron Age (50-60%). Motifs: hunting, grazing, predator pursuit, fertility cult (goat with kid, argali with lamb). Cultural influence of nearby Tamgaly dominant in Bronze Age."
+
+  - name: "Dunde Bulaq Rock Art Site"
+    category: "Cave Paintings / China (Xinjiang)"
+    description: "Nature npj Heritage Science 2024. Hyperspectral imaging analysis of cave paintings in Altay Prefecture. Multiple creation processes identified. Classification and clustering of complex images shows high similarity to early Bronze Age cultural elements. Spatial configuration suggests organized non-domestic activities."
+
+  - name: "Rock Art Relationships Between Central Asia and Europe: Gobustan"
+    category: "Cross-Regional / Azerbaijan"
+    description: "Sigari et al. 2025, Alpine and Mediterranean Quaternary. Gobustan rock art (Upper Palaeolithic to historical). Identifies three main clusters of deer petroglyphs at Jingirdağ-Yazılitepe, Kiçikdaş, Böyükdaş. Analyzes spatial concentrations in relation to occupation contexts, symbolic vs. domestic space."
+
+  - name: "Tangbaletasi Cave Paintings Chronology"
+    category: "Cave Paintings / China (Xinjiang)"
+    description: "npj Heritage Science 2026. Integrates hyperspectral imaging, iconographic comparison, spatial context, historical sources. Bronze Age anthropomorphic figures and geometric motifs. Spatial location analysis examines patterns of spatial association between rock art and surrounding archaeological/environmental context."
+
+  - name: "Novozhenov et al. Rock Art of Central Asia"
+    category: "Comprehensive Regional / Central Asia"
+    description: "Novozhenov et al. 2018. Comprehensive analysis of Bronze Age petroglyph distributions across Central Asia. Identifies ranges of local types and regional widely-represented styles. Notes diversity increases during middle/late Bronze Age in low/middle mountains. Repertoire includes cattle-breeding, military, ritual scenes, solar symbols, astral signs."

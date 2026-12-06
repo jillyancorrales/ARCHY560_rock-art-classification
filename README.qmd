@@ -11,7 +11,7 @@ Hypothesis: There are discernible spatial clusters in the motifs of the Kokentau
 
 Null Hypothesis: There is no spatial patterning in the motifs within the Kokentau ochre rock art paintings. 
 
-Alternative Explanation: The data collected within the Kokentau Database is biases - perhaps some motifs are easier to see or classify than others, leading to more of these in the data. 
+Alternative Explanation: The data collected within the Kokentau Database is biased - perhaps some motifs are easier to see or classify than others, leading to more of these in the data. 
 
 ## Variables 
 
@@ -56,6 +56,7 @@ features_tidy <-  pivot_longer(features,
                                values_to = "frequency") |>
   filter(frequency > 0)
 
+
 # Create Map
 map <- leaflet(features_tidy) %>%
   addTiles() %>%
@@ -78,6 +79,8 @@ map <- leaflet(features_tidy) %>%
 
 
 map
+
+
   
 ```
  @fig-features-visualization shows each point in the Kokentau database plotted in its spatial location and color coded by motif type. On first glance, there does not appear to be any discernible pattern in the motifs. One thing that I did notice was that the southern cliff faces appear to mostly have geometric and undetermined motifs while the more northern cliff faces included a wider array. While this figure alone does not appear to show strong evidence of spatial clustering, a machine learning method could quantitatively examine whether any clustering exists that may not be evident in a map alone.  

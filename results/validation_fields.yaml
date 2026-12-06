@@ -1,0 +1,139 @@
+fields:
+  Basic Info:
+    - name: title
+      description: Full publication title
+      required: true
+    - name: authors
+      description: List of author names
+      required: true
+    - name: year
+      description: Publication year
+      required: true
+    - name: journal
+      description: Journal or publication venue
+      required: true
+    - name: doi
+      description: DOI if available
+      required: true
+    - name: url
+      description: Direct URL to publication
+      required: true
+  Geographic & Site Context:
+    - name: country
+      description: Country where site(s) located
+      required: true
+    - name: region
+      description: Specific region/province/mountain range
+      required: true
+    - name: coordinates
+      description: Geographic coordinates (lat/long) if provided
+      required: true
+    - name: elevation
+      description: Site elevation in meters
+      required: true
+    - name: landscape_context
+      description: Description of landscape setting
+      required: true
+    - name: site_type
+      description: Type of site (petroglyphs, pictographs, cave paintings, mixed)
+      required: true
+  Chronology:
+    - name: period
+      description: Archaeological period(s) covered
+      required: true
+    - name: date_range
+      description: Absolute date range if provided
+      required: true
+    - name: dating_method
+      description: Methods used for dating
+      required: true
+    - name: chronology_notes
+      description: Notes on dating uncertainties or debates
+      required: true
+  Rock Art Corpus:
+    - name: total_sites
+      description: Number of sites documented
+      required: true
+    - name: total_panels
+      description: Number of panels or rock surfaces
+      required: true
+    - name: total_figures
+      description: Total number of individual figures/motifs
+      required: true
+    - name: motif_categories
+      description: Main motif categories
+      required: true
+    - name: dominant_motifs
+      description: Most frequent motif types
+      required: true
+    - name: technique
+      description: Production technique(s)
+      required: true
+    - name: pigment_type
+      description: Pigment types if paintings
+      required: true
+  Spatial Analysis:
+    - name: spatial_clustering_method
+      description: Methods used for spatial clustering analysis
+      required: true
+    - name: clustering_results
+      description: Key findings on spatial clustering
+      required: true
+    - name: distribution_pattern
+      description: Overall distribution pattern
+      required: true
+    - name: landscape_associations
+      description: Associations with landscape features
+      required: true
+    - name: orientation_analysis
+      description: Analysis of panel/shelter orientation
+      required: true
+    - name: visibility_analysis
+      description: Viewshed or visibility analysis
+      required: true
+    - name: spatial_data_availability
+      description: Whether spatial data is openly available
+      required: true
+  Pattern & Iconographic Analysis:
+    - name: stylistic_groups
+      description: Identified stylistic groups or traditions
+      required: true
+    - name: pattern_analysis_methods
+      description: Methods for pattern analysis
+      required: true
+    - name: key_patterns
+      description: Key patterns identified
+      required: true
+    - name: interpretation
+      description: Interpretive framework
+      required: true
+  Methodology & Data:
+    - name: documentation_methods
+      description: Field documentation methods
+      required: true
+    - name: analytical_methods
+      description: Analytical methods
+      required: true
+    - name: data_accessibility
+      description: Data availability
+      required: true
+    - name: repository
+      description: Data repository name and DOI
+      required: true
+  Theoretical Framework:
+    - name: theoretical_approach
+      description: Theoretical framework
+      required: true
+    - name: key_references
+      description: Key theoretical or methodological references cited
+      required: true
+  Significance & Gaps:
+    - name: main_contribution
+      description: Main contribution to Central Asian rock art studies
+      required: true
+    - name: research_gaps_identified
+      description: Gaps or future research directions identified
+      required: true
+    - name: relevance_to_spatial_clustering
+      description: Specific relevance to spatial clustering, landscape archaeology, or pattern analysis
+      required: true

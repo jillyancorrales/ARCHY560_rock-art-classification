@@ -1,0 +1,98 @@
+{
+  "title": "The Kokentau Ochre Rock Paintings: An Open Archaeological Dataset from East Kazakhstan",
+  "authors": [
+    "Olga V. Zaytseva",
+    "Evgeny V. Vodyasov",
+    "Paula N. Doumani Dupuy",
+    "Aidyn S. Zhuniskhanov",
+    "Mikhail V. Vavulin",
+    "Yerbolat Zh. Rakhmankulov",
+    "Andrey A. Pushkarev",
+    "Maxim Yu. Polovtsev"
+  ],
+  "year": "2026",
+  "journal": "Journal of Open Archaeology Data",
+  "doi": "10.5334/joad.194",
+  "url": "https://openarchaeologydata.metajnl.com/articles/10.5334/joad.194",
+  "country": "Kazakhstan",
+  "region": "East Kazakhstan, Kokentau Mountain Range",
+  "coordinates": "Northern boundary: 49.86974° N, Southern boundary: 49.84226° N, Eastern boundary: 79.61602° E, Western boundary: 79.58288° E (WGS84)",
+  "elevation": "[uncertain]",
+  "landscape_context": "Isolated granite massif in semi-arid steppe environment with granite outcrops and natural shelters suited for pigment rock art preservation",
+  "site_type": "Pictographs (pigment-based rock art)",
+  "period": "Early Bronze Age (late 3rd–early 2nd millennium BCE) - tentative attribution",
+  "date_range": "~2000-1500 BCE [uncertain]",
+  "dating_method": "Stylistic comparisons with other Early Bronze Age rock art assemblages; archaeological context (surrounding Bronze Age settlements and burial sites); no direct dating available",
+  "chronology_notes": "Chronological attribution remains debated due to absence of associated archaeological materials suitable for direct or contextual dating",
+  "total_sites": "75 rock shelters across 34 outcrops",
+  "total_panels": "[uncertain]",
+  "total_figures": "702 pictorial figures and abstract signs",
+  "motif_categories": [
+    "anthropomorphic stick figures",
+    "panel-bodied anthropomorphs",
+    "zoomorphs",
+    "geometric and undetermined motifs"
+  ],
+  "dominant_motifs": [
+    "anthropomorphic stick figures (273; 38.9%)",
+    "geometric and undetermined motifs (278; 39.6%)",
+    "panel-bodied anthropomorphs (120; 17.1%)",
+    "zoomorphs (31; 4.4%)"
+  ],
+  "technique": "Painting with ochre and other iron-based pigments",
+  "pigment_type": "Ochre (iron oxides confirmed by portable X-ray fluorescence)",
+  "spatial_clustering_method": "GIS-based spatial analysis using GeoJSON coordinates; boundaries delineated according to geological features and distribution of pictorial surfaces; systematic survey of ~5 km² area",
+  "clustering_results": "Highest known concentration of painted shelters in Kazakhstan; 34 outcrops with 75 shelters documented within defined survey area; additional isolated panels beyond surveyed zone possible but no comparable concentrations identified",
+  "distribution_pattern": "Clustered within the Kokentau granite massif; systematic spatial hierarchy (outcrop → shelter → panel) documented",
+  "landscape_associations": "Surrounded by Bronze Age settlements and burial sites, suggesting long-term ritual use of the landscape; semi-arid steppe environment with natural shelters",
+  "orientation_analysis": "[uncertain]",
+  "visibility_analysis": "[uncertain]",
+  "spatial_data_availability": "Yes - GeoJSON file with coordinates for all recorded figures available in Zenodo repository (DOI: 10.5281/zenodo.18665683)",
+  "stylistic_groups": [
+    "anthropomorphic stick figures",
+    "panel-bodied anthropomorphs",
+    "zoomorphs",
+    "geometric and undetermined motifs"
+  ],
+  "pattern_analysis_methods": "Motif frequency analysis; classification into four main categories; spatial hierarchy documentation (outcrop-shelter-panel); descriptive statistics",
+  "key_patterns": "Anthropomorphic imagery dominates (56% combined stick figures and panel-bodied anthropomorphs); frequent close spatial association of both anthropomorphic types forming long chains or continuous sequences; no explicit scenes of conflict/warfare common in pecked/engraved Central Asian rock art; compositions dominated by linear or grouped formations",
+  "interpretation": "Potential collective or coordinated activities reflected in anthropomorphic chains; ritual use of landscape by Bronze Age pastoralist communities; early symbolic practices; distinctive painted tradition contrasting with dominant petroglyphic tradition of the region",
+  "documentation_methods": [
+    "DSLR photography under natural light",
+    "DStretch enhancement (ImageJ plugin, decorrelation stretch method)",
+    "Structure-from-Motion photogrammetry (Agisoft Metashape Professional v2.1.0) for orthophoto generation",
+    "Portable X-ray fluorescence (pXRF) for pigment analysis",
+    "Smartphone GNSS positioning (±5 m horizontal accuracy, WGS84)",
+    "Standardized recording protocols by four independent field teams",
+    "Control expedition for verification and reconciliation",
+    "Metadata embedding (EXIF, XMP, IPTC) using ExifTool"
+  ],
+  "analytical_methods": [
+    "Motif classification (independent review by two researchers)",
+    "Spatial hierarchy documentation (outcrop-shelter-panel three-level structure)",
+    "Descriptive statistics and proportional distribution analysis",
+    "DStretch decorrelation stretch enhancement (multiple filters: YRE, LDS, CRGB, etc.)",
+    "pXRF pigment composition analysis",
+    "Quality control at all stages (focus, exposure, scale accuracy, filter protocol standardization)"
+  ],
+  "data_accessibility": "Open access (CC BY 4.0 International License)",
+  "repository": "Zenodo (DOI: 10.5281/zenodo.18665683)",
+  "theoretical_approach": "Landscape archaeology, digital archaeology, open science/FAIR principles, comparative Eurasian rock art studies",
+  "key_references": [
+    "Samashev (2006) Petroglyphs of Kazakhstan",
+    "Rogozhinsky (2011) Rock Art Sites of Kazakhstan",
+    "Doumani Dupuy et al. (2021) The newly discovered Bronze Age site of Koken",
+    "Samashev (2023) The Rock Art of Mount Kokentau in Eastern Kazakhstan",
+    "Harman (2005, 2015) DStretch decorrelation stretch methodology"
+  ],
+  "main_contribution": "Largest systematically documented concentration of painted rock art in Kazakhstan; comprehensive open dataset with 75 shelters, 702 figures, high-resolution photographs, DStretch-enhanced images, orthophotos, and spatial metadata; enables comparative studies of Eurasian rock art, GIS-based landscape analyses, pigment research, and computer vision applications",
+  "research_gaps_identified": "Chronological attribution remains debated without direct dating; isolated pigment traces beyond surveyed zone not ruled out; need for further systematic investigation of wider massif; precise function/meaning of panel-bodied anthropomorph rectangular element unclear; relationship to broader Central Asian painted traditions needs comparative study",
+  "relevance_to_spatial_clustering": "Provides GeoJSON coordinates enabling GIS spatial analysis of site clustering, shelter orientation, proximity to Bronze Age settlements and burials; documents three-level spatial hierarchy (outcrop-shelter-panel) within a defined ~5 km² survey area; demonstrates clustered distribution of painted shelters within granite massif; supports visibility and landscape association analyses",
+  "uncertain": [
+    "elevation",
+    "date_range",
+    "total_panels",
+    "orientation_analysis",
+    "visibility_analysis"
+  ]
+}

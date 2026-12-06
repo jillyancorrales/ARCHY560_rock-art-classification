@@ -1,0 +1,151 @@
+fields:
+  Basic Info:
+  - description: Full publication title
+    name: title
+    type: string
+  - description: List of author names
+    name: authors
+    type: list
+  - description: Publication year
+    name: year
+    type: string
+  - description: Journal or publication venue
+    name: journal
+    type: string
+  - description: DOI if available
+    name: doi
+    type: string
+  - description: Direct URL to publication
+    name: url
+    type: string
+  Chronology:
+  - description: Archaeological period(s) covered (e.g., Early Bronze Age, Middle
+      Bronze Age, Late Bronze Age)
+    name: period
+    type: string
+  - description: Absolute date range if provided (e.g., 2000-1500 BCE)
+    name: date_range
+    type: string
+  - description: Methods used for dating (style, stratigraphy, radiocarbon, OSL, etc.)
+    name: dating_method
+    type: string
+  - description: Notes on dating uncertainties or debates
+    name: chronology_notes
+    type: string
+  Geographic & Site Context:
+  - description: Country where site(s) located
+    name: country
+    type: string
+  - description: Specific region/province/mountain range
+    name: region
+    type: string
+  - description: Geographic coordinates (lat/long) if provided
+    name: coordinates
+    type: string
+  - description: Site elevation in meters
+    name: elevation
+    type: string
+  - description: Description of landscape setting (valley, mountain, steppe, cave,
+      etc.)
+    name: landscape_context
+    type: string
+  - description: Type of site (petroglyphs, pictographs, cave paintings, mixed)
+    name: site_type
+    type: string
+  Methodology & Data:
+  - description: Field documentation methods (photography, 3D scanning, RTI, DStretch,
+      tracing, etc.)
+    name: documentation_methods
+    type: list
+  - description: Analytical methods (statistical, computational, material analysis,
+      etc.)
+    name: analytical_methods
+    type: list
+  - description: Data availability (open access, repository, on request, restricted)
+    name: data_accessibility
+    type: string
+  - description: Data repository name and DOI if applicable
+    name: repository
+    type: string
+  Pattern & Iconographic Analysis:
+  - description: Identified stylistic groups or traditions
+    name: stylistic_groups
+    type: list
+  - description: Methods for pattern analysis (motif frequency, co-occurrence, sequence
+      analysis, etc.)
+    name: pattern_analysis_methods
+    type: string
+  - description: Key patterns identified (motif associations, sequences, compositions)
+    name: key_patterns
+    type: string
+  - description: Interpretive framework (ritual, territorial, communication, identity,
+      etc.)
+    name: interpretation
+    type: string
+  Rock Art Corpus:
+  - description: Number of sites documented
+    name: total_sites
+    type: string
+  - description: Number of panels or rock surfaces
+    name: total_panels
+    type: string
+  - description: Total number of individual figures/motifs
+    name: total_figures
+    type: string
+  - description: Main motif categories (e.g., anthropomorphs, zoomorphs, geometric,
+      chariots, etc.)
+    name: motif_categories
+    type: list
+  - description: Most frequent motif types
+    name: dominant_motifs
+    type: list
+  - description: Production technique(s) (pecking, engraving, painting, abrasion)
+    name: technique
+    type: string
+  - description: Pigment types if paintings (ochre, charcoal, etc.)
+    name: pigment_type
+    type: string
+  Significance & Gaps:
+  - description: Main contribution to Central Asian rock art studies
+    name: main_contribution
+    type: string
+  - description: Gaps or future research directions identified by authors
+    name: research_gaps_identified
+    type: string
+  - description: Specific relevance to spatial clustering, landscape archaeology,
+      or pattern analysis
+    name: relevance_to_spatial_clustering
+    type: string
+  Spatial Analysis:
+  - description: Methods used for spatial clustering analysis (GIS, nearest neighbor,
+      kernel density, etc.)
+    name: spatial_clustering_method
+    type: string
+  - description: Key findings on spatial clustering of motifs or sites
+    name: clustering_results
+    type: string
+  - description: Overall distribution pattern (clustered, dispersed, linear along
+      valleys, etc.)
+    name: distribution_pattern
+    type: string
+  - description: Associations with landscape features (water, trails, passes, settlements,
+      burials)
+    name: landscape_associations
+    type: string
+  - description: Analysis of panel/shelter orientation if conducted
+    name: orientation_analysis
+    type: string
+  - description: Viewshed or visibility analysis if conducted
+    name: visibility_analysis
+    type: string
+  - description: Whether spatial data (coordinates, GIS layers) is openly available
+    name: spatial_data_availability
+    type: string
+  Theoretical Framework:
+  - description: Theoretical framework (landscape archaeology, cognitive archaeology,
+      semiotics, etc.)
+    name: theoretical_approach
+    type: string
+  - description: Key theoretical or methodological references cited
+    name: key_references
+    type: list
