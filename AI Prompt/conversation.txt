@@ -76,9 +76,6 @@ Only give me URLs and references that you are confident exist. If you are unsure
 Response:
 
 
-
-
-
 Here's what I found — and I want to flag upfront that Hu moments are a much more niche method in the R ecosystem than k-means, so the "readings/tutorials" landscape looks different than last time.
 
 **Knowledge cutoff:** My training data ends in early 2025; everything below was verified against the live web just now (October 2026).
@@ -112,8 +109,6 @@ Because true "Hu's 7 invariant moments" are rare as a named function in R, here'
 how about  Zernike moments? would that work better?
 
 Response:
-
-
 
 
 Short answer: Zernike moments are theoretically a stronger shape descriptor than Hu moments (they're orthogonal, so there's less redundant information, and they tend to discriminate shapes better) [doc1]. But for *your* specific situation — a beginner R user working in Quarto — they're actually **harder to implement**, not easier, because there is no mature, beginner-documented R package that computes shape-descriptor Zernike moments. I want to be upfront about that gap rather than paper over it.
@@ -155,10 +150,9 @@ I could not find any R-specific tutorial (tidyverse-style or otherwise) that wal
 Given you're a few weeks into R: computing real Zernike moments would require either (a) working in Python via `mahotas` and importing the resulting feature vectors into R as a CSV for your clustering step, or (b) using R's `shapes` package, which trades "Zernike moments" for landmark-based Procrustes shape analysis — a different but archaeologically well-established way to quantify motif shape that then feeds cleanly into k-means on shape-PC scores. I'd lean toward (b) for a project at your R skill level and timeline, and frame it in your writeup as "Zernike moments were considered but R tooling is immature; Procrustes-based shape descriptors via the `shapes` package were used instead as a comparable rotation/scale-invariant alternative." That's a legitimate, defensible methodological choice to present to your instructor, and I'm happy to help you sketch that pipeline next.
 
 [10/29/2026 01:52:31 +00:00] Jillyan M. Corrales:
-how about contours for feature extraction? 
+how about contours for feature extraction?
 
 Response:
-
 
 
 Good news: contour-based feature extraction is actually the most mature, best-documented, and most beginner-friendly option you've asked about so far — especially because it has a dedicated R package built specifically for extracting shape outlines for morphometric analysis, which already has an archaeology-oriented audience.
@@ -191,3 +185,30 @@ Good news: contour-based feature extraction is actually the most mature, best-do
 
 Contours are a strong, defensible choice for the Kokentau dataset, and notably easier to get running in R than either Hu or Zernike moments were. My suggested pipeline: use `image.ContourDetector` or `imager::contours()` to extract each motif's boundary as x/y points, compute simple shape summaries from those points (e.g., area, perimeter, centroid, bounding-box aspect ratio — all easy with base R or `sf`), then feed those numeric features plus the panel's spatial coordinates into k-means. That keeps your whole pipeline inside tools you already have some footing in (dplyr-style data frames) rather than requiring Python/OpenCV interop. Happy to help you draft that actual Quarto workflow next.
 
+================================================================================
+[12/07/2026] Jillyan M. Corrales:
+Write some code at the bottom of the @Readme.qmd that applies a generalized additive model using the spatial information for each panel recorded in the @data/Kokentau_Attributes.xlsx. The goal is to understand if there is any spatial patterning in the distribtuion of motifs (`Anthropomorphic stick figures`, `Panel.bodied anthropomorphs`, Zoomorphs, `Geometric motifs`)
+
+Response:
+I've added GAM analysis code to the Readme.qmd. The code fits separate Generalized Additive Models for each of the four motif types using tensor product smooths (te(N, E)) with Poisson family for count data. Key fixes made:
+
+1. **Formula parsing issue**: The original column names contain spaces (e.g., "Anthropomorphic stick figures"), which caused `gam()` to fail when converting formulas to strings internally. Fixed by renaming columns to valid R names (`stick`, `panel`, `zoo`, `geo`) before model fitting.
+
+2. **Wrong summary table column**: `summary.gam()$s.table` uses `Chi.sq` not `F` for the test statistic. Fixed the extraction code.
+
+3. **Added proper interpretation**: All four motif types show highly significant spatial patterning (p < 2e-16) with non-linear trends (EDF > 1).
+
+**Key Results:**
+| Motif | EDF | Deviance Explained | ΔAIC |
+|-------|-----|-------------------|------|
+| Geometric motifs | 18.6 | **80.4%** | -378.3 |
+| Anthropomorphic stick figures | 27.1 | 61.2% | -332.4 |
+| Zoomorphs | 6.5 | 54.0% | -68.8 |
+| Panel-bodied anthropomorphs | 15.7 | 46.8% | -54.0 |
+
+All ΔAIC values are negative, confirming the spatial GAMs fit substantially better than null (intercept-only) models. Geometric motifs show the strongest spatial structure.
+
+The Readme.qmd now includes three code blocks:
+1. `gam-spatial-analysis` - Fits GAMs, extracts significance, creates diagnostic plots
+2. `gam-predictions-map` - Creates prediction grid and ggplot2/viridis prediction maps
+3. Model comparison - Compares spatial GAMs against intercept-only null models using deviance explained and ΔAIC

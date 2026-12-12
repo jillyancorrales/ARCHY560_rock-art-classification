@@ -21,7 +21,7 @@ library(dplyr)
 attributes <- readxl::read_excel("data/Kokentau_Attributes.xlsx")
 
 # Select columns and show the first five rows
-features <- attributes |> select( Number, N, E, `Amount of figures`, `Anthropomorphic stick figures`, `Panel-bodied anthropomorphs`, `Zoomorphs`, `Geometric motifs`, `Undetermined motifs`)
+features <- attributes |> select( `Number`, `N`, `E`, `Amount of figures`, `Anthropomorphic stick figures`, `Panel.bodied anthropomorphs`, `Zoomorphs`, `Geometric motifs`, `Undetermined motifs`)
 
 features_sample <- features |> slice_head(n = 5)
 
@@ -37,12 +37,15 @@ The main variables of interest here are the spatial information, recorded in the
 Because I am interested in spatial clustering, I am creating a basic map in order to see if there are any identifiable clusters in the data. To do so, I will plot each point on the map and color-code them by motif type. As there are several motifs within one latitude/ longitude, the map will be interactive using the leaflet package so that users can click through different motif clusters.  
 
 ```{r}
-#| label: fig - features-visualization
+#| label: fig-features-visualization
 #| fig-cap: Map showing the location and type of motifs in the dataset
 
 # Import packages
 library(leaflet)
 library(tidyr)
+library(ca)
+library(dplyr)
+library(tibble)
 
 # Rename northing and easting columns
 features <-rename(features, lng = E, lat = N)
@@ -56,9 +59,14 @@ features_tidy <-  pivot_longer(features,
                                values_to = "frequency") |>
   filter(frequency > 0)
 
+#Remove unknowns from the tidy data
+
+features_clean <- features_tidy |> filter_out(motifs == "Undetermined motifs")
+
+
 
 # Create Map
-map <- leaflet(features_tidy) %>%
+map <- leaflet(features_clean) %>%
   addTiles() %>%
   setView(lng = 79.6, lat = 49.8, zoom = 10) %>% 
   addCircleMarkers(lng = ~lng, lat = ~lat,
@@ -67,15 +75,15 @@ map <- leaflet(features_tidy) %>%
                    stroke = FALSE,
                    clusterOptions = markerClusterOptions(),
                    color = ~case_when(motifs == "Anthropomorphic stick figures" ~ "red",
-                                      motifs == "Panel-bodied anthropomorphs" ~ "darkgreen",
+                                      motifs == "Panel.bodied anthropomorphs" ~ "darkgreen",
                                       motifs == "Zoomorphs" ~ "orange",
-                                      motifs == "Geometric motifs" ~ "blue",
-                                      motifs == "Undetermined motifs" ~ "darkgrey"), 
+                                      motifs == "Geometric motifs" ~ "blue"
+                                      ), 
                    popup = ~paste0("<b>Motif:</b> ", motifs, "<br>","<b>Frequency:</b> ", frequency)) |>
                      addLegend(position = "bottomright", 
-                               colors = c("red", "darkgreen", "orange", "blue", "darkgrey"),,
+                               colors = c("red", "darkgreen", "orange", "blue"),
                                labels = c("Anthropomorphic stick figures", "Panel-bodied anthropomorphs",
-                                          "Zoomorphs","Geometric motifs", "Undetermined motifs"))
+                                          "Zoomorphs","Geometric motifs"))
 
 
 map
@@ -94,5 +102,207 @@ If my hypothesis is right, the output will include a map with distinct spatial c
 
 If my null hypothesis is right, the output will be a map without distinct spatial clusters and the benchmark will show an equivalent or lower accuracy than the null model. 
 
-If my alternative explanation is right, the output may be similar to that for a correct hypothesis, with distinct spatial clusters. The benchmark will show stronger accuracy than a random model, but perhaps it will not be as strong as if the hypothesis is correct. If clusters exist because of collection biases, then they might not appear as strongly as intentional clustering. 
+If my alternative explanation is right, the output may be similar to that for a correct hypothesis, with distinct spatial clusters. The benchmark will show stronger accuracy than a random model, but perhaps it will not be as strong as if the hypothesis is correct. If clusters exist because of collection biases, then they might not appear as strongly as intentional clustering.
+
+
+## Methods
+
+In order to address the research question, we will use correspondence analysis (using the R package `ca`) paired with probabilistic co-occurrence modeling (using the R package `cooccur`). This test will allow us to address whether there is intra-panel patterning in the selection of motifs. The results of the correspondence analysis will be validated by the creation of null model in the probabilistic co-occurrence modeling step. The null model generated illustrates the probability that two motifs occur together randomly. In this step, the key columns within the dataset will be the `Number`, `Anthropomorphic stick figures`, `Panel.bodied anthropomorphs`, `Zoomorphs`, and `Geometric motifs` from the dataset available from Zaitceva, Olga,  Vodyasov, Evgeny, and Vavulin, Mikhail. The Kokentau Ochre Rock Paintings Dataset. Version 2. Zenodo. 2026. https://doi.org/10.5281/zenodo.18665683. In terms of data pre-processing, we remove the undetermined motifs by not including the column where the data is stored in the analysis. Correspondence analysis is relatively common for archaeological questions, as Alberti (2013, 25) notes. However, for spatial analysis, some have discarded correspondence analysis when clustering is already known, such as within the work of Intxaurbe et al. (2024), who also use multivariate statistics in concert with spatial analysis. 
+
+To address whether or not there is spatial patterning, we will generate General Additive Models (GAM) for each of the motifs classes, excluding undetermined motifs (using the R package `mgcv`). We will also generate a null model as a validation measure. Thus, in order for the results to be significant, the GAM models will be compared with the null and must do better than the null model. The key columns are the spatial information (stored in `lat` and `lng`) along with the `Number` and  `Anthropomorphic stick figures`, `Panel.bodied anthropomorphs`, `Zoomorphs`, and `Geometric motifs` columns. 
+
+
+
+## Results
+
+
+```{r}
+#| label: fig-correspondence
+#| fig-cap: "Plot showing the results of the correspondence analysis, in which panel numbers are plotted in blue and motif types are plotted in red"
+
+# correspondence analysis - make sure number column is character, not numeric data
+features$Number <- as.character(features$Number)
+
+
+features_c <- features |> 
+  select(Number, `Anthropomorphic stick figures`, `Panel.bodied anthropomorphs`, Zoomorphs, `Geometric motifs`) |>
+  column_to_rownames(var = "Number")
+
+colSums(is.na(features_c))
+sum(is.na(features_c))
+
+features_c <- features_c[rowSums(features_c) > 0, ]
+
+ca_result <- ca(features_c)
+
+# plot 
+plot(ca_result)
+```
+@fig-correspondence shows the results of the correspondence analysis. As we can see, approximately 81 percent of the variance in the data is explained by these two dimensions. In addition, the figure shows that Geometric and Zoomorphic  motifs appear to  cluster together, with Panel-Bodied Anthropomorphs separating from this cluster. This may indicate that there is some patterning in the selection of motifs within panels. 
+
+Next, we create a null model to see if the results are better than random. To do so, we create a co-occurrence null model using the R package `cooccur`. 
+
+```{r}
+#| label: set_up
+
+# from counts > presence/ absence
+
+presence <- 
+  table(features_clean$Number, features_clean$motifs)
+
+presence[presence > 0] <- 1
+
+# set as matrix
+class(presence) <- "matrix"
+ str(presence)
+
+```
+
+```{r}
+#| label: tbl-cooccur
+#| tbl-cap: "Results of the co-occurrence null model, in which the p_lt and p_gt express the probability that the motif pairs occur greater or less than the null model"
+
+# create a co-occurrence null model using cooccur 
+
+library(cooccur)
+
+mat <- matrix(as.numeric(presence), 
+              nrow = nrow(presence), 
+              dimnames = dimnames(presence))
+mat <- t(mat) 
+
+co_features <- cooccur(mat,
+                    type = "spp_site",
+                    thresh = TRUE,
+                    spp_names = TRUE) 
+ co_features$results
+
+
+```
+
+
+The probability co-occurrence model plots how the different motif types relate to each other. It calculates both the probability of two different motif types occurring randomly (prob-cooccur) and the probability observed in the dataset. From @tbl-cooccur,  only one motif pair shows near statistically significant results, the Geometric and Zoomorphic motif types, meaning that their co-occurrence may not be random. All the other pairs seem to fall within the expected co-occurrence if they were placed randomly. Further, it is a positive correlation, meaning that they are more likely to occur together (attraction) instead of separately. This mirrors the results found in @fig-correspondence, which showed that Geometric and Zoomorphic motifs seemed to cluster. However, it does not explain the distance that Panel-Bodied Anthropomorphs have on the exploratory graph. 
+
+In sum, the results of @tbl-cooccur the shows that there does seem to be some patterning within motif distribution, with geomorphic and zoomorphic motifs more likely to occur together than a random selection. We now move to a spatial analysis in order to explore whether there is regional patterning in the distribution of rock art. To do so, we will apply a GAM (Generalized Additive Model) to the spatial data. 
+
+## Spatial Patterning Analysis with Generalized Additive Models
+
+
+
+```{r}
+#| label: gam-spatial-analysis
+#| fig-cap: GAM smooth terms for each motif type showing spatial patterning
+
+# Written by AI
+
+library(mgcv)
+
+# Prepare data: ensure numeric coordinates and select relevant columns
+# Rename columns to valid R names for formula compatibility
+gam_data <- attributes |>
+  dplyr::select(Number, N, E, 
+         stick = `Anthropomorphic stick figures`, 
+         panel = `Panel.bodied anthropomorphs`, 
+         zoo = Zoomorphs, 
+         geo = `Geometric motifs`) |>
+  mutate(
+    N = as.numeric(N),
+    E = as.numeric(E)
+  )
+
+# Map short names to full names for output
+motif_names <- c(
+  stick = "Anthropomorphic stick figures",
+  panel = "Panel-bodied anthropomorphs",
+  zoo = "Zoomorphs",
+  geo = "Geometric motifs"
+)
+motif_cols <- names(motif_names)
+
+# Check for missing values
+cat("Missing values per column:\n")
+print(colSums(is.na(gam_data)))
+
+# Fit GAM for each motif type
+gam_results <- list()
+
+```
+
+
+```{r}
+for (motif in motif_cols) {
+  form <- as.formula(paste0(motif, " ~ te(E, N, k = 5)"))
+  gam_fit <- gam(form, data = gam_data, family = nb(), method = "ML")
+  gam_results[[motif]] <- gam_fit
+  
+  cat("\n===", motif_names[motif], "===\n")
+  print(summary(gam_fit))
+  gam.check(gam_fit)
+  
+  # Recheck dispersion - should now be close to 1
+  disp <- sum(residuals(gam_fit, type = "pearson")^2) / df.residual(gam_fit)
+  cat("Dispersion (should be ~1 now):", round(disp, 2), "\n")
+}
+```
+
+
+```{r}
+#| label: tbl-comparison
+#| tbl-cap: "Showing the results of the null model compared with the spatial/motif models generated"
+
+# Model comparison: test if spatial model improves over intercept-only (null) model
+
+# Written by AI
+
+cat("\n=== Model Comparison: Spatial GAM vs Null (Intercept-only) ===\n")
+model_comparison <- data.frame(
+  Motif = character(),
+  Null_Deviance = numeric(),
+  GAM_Deviance = numeric(),
+  Deviance_Explained = numeric(),
+  AIC_Null = numeric(),
+  AIC_GAM = numeric(),
+  Delta_AIC = numeric(),
+  stringsAsFactors = FALSE
+)
+
+for (motif in motif_cols) {
+  # Null model (intercept only) - NB family, ML to match GAM fitting method
+  null_form <- as.formula(paste0(motif, " ~ 1"))
+  null_fit <- gam(null_form, data = gam_data, family = nb(), method = "ML")
+  
+  # Spatial GAM - pull from the NB-refit models already in gam_results
+  gam_fit <- gam_results[[motif]]
+  
+  null_dev <- deviance(null_fit)
+  gam_dev <- deviance(gam_fit)
+  dev_expl <- (null_dev - gam_dev) / null_dev * 100
+  
+  model_comparison <- rbind(model_comparison, data.frame(
+    Motif = motif_names[motif],
+    Null_Deviance = round(null_dev, 2),
+    GAM_Deviance = round(gam_dev, 2),
+    Deviance_Explained = round(dev_expl, 1),
+    AIC_Null = round(AIC(null_fit), 2),
+    AIC_GAM = round(AIC(gam_fit), 2),
+    Delta_AIC = round(AIC(gam_fit) - AIC(null_fit), 2)
+  ))
+}
+
+print(model_comparison)
+
+
+```
+I was suspicious of the results of this analysis, so I used Claude on Purple to check the code and walk me through the results of the GAM (see transcript in the "AI Prompt" folder). Using Claude to double check the concepts and code, I found that the original code written by Nemotron 3 Ultra used a poisson model and a k-value that forced positive results. By re-writing the code to use a non-binary function instead of a poisson and using a lower k-value, I was able to get the results shown in @tbl-comparison. The table shows the results of the GAMs for the spatial/motif analysis compared with a null model. As we can see, there is very little difference between the null-deviance and the GAM deviance for each of the tables. This indicates that there is little spatial patterning in the location of the motifs on a larger scale. This result does not support my initial hypothesis; instead, it points to the opposite, that at the regional scale, location alone does not account for motif selection. Instead, some factors must be considered. Before the final project is due, I would like to learn more about reading the GAM model so that I can do a more nuanced reading of these results. I would also like to refine the tables and figure, and possibly add a figure for the second half of the analysis. 
+
+
+## Sources (so far)
+This correspondence analysis was created and analyzed with the help of https://petrpajdla.github.io/stat4arch/lect/w04/ca.html, 
+https://cainarchaeology.weebly.com/interpreting-the-ca-scatterplot-dimensions-interpretation.html,
+https://uw.pressbooks.pub/appliedmultivariatestatistics/chapter/ca-dca-and-cca/#Correspondence%20Analysis%20(CA)
+
+prob co-occurrence tutorial: 
+https://griffithdan.github.io/pages/code_and_data/cooccur.html
+
+
 
